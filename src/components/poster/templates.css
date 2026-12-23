@@ -1,0 +1,872 @@
+/*
+ * v2.0: the Cinephile Persona stamp, and the two templates with layouts of their own
+ * (Cinema Ticket and Receipt). Sizes are poster pixels, like poster.css.
+ */
+
+/* ---------- Persona stamp ---------- */
+
+.pp-persona {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 100%;
+  padding: var(--stamp-pad-y, 10px) var(--stamp-pad-x, 18px);
+  border: var(--stamp-border, 3px) solid currentColor;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 calc(var(--stamp-border, 3px) + 3px) var(--stamp-fill, transparent), inset 0 0 0 calc(var(--stamp-border, 3px) + 4.5px) currentColor;
+  color: var(--p-accent);
+  background: var(--stamp-fill, transparent);
+  transform: rotate(var(--stamp-rotate, -4deg));
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.pp-persona-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--stamp-kicker, 13px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.pp-persona-name {
+  font-family: var(--font-display);
+  font-size: var(--stamp-name, 40px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.pp-persona-tag {
+  font-family: var(--font-body);
+  font-size: var(--stamp-tag, 16px);
+  font-style: italic;
+  line-height: 1.15;
+  opacity: 0.85;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Classic layout: in the top right corner of the title block, which then uses smaller title type. */
+.pp-persona-classic {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  z-index: 2;
+}
+
+.pp-persona-classic .pp-persona-tag {
+  display: none;
+}
+
+.poster[data-format='story'] .pp-persona-classic {
+  --stamp-kicker: 13px;
+  --stamp-name: 40px;
+  --stamp-pad-y: 10px;
+  --stamp-pad-x: 18px;
+}
+
+.poster[data-format='feed'] .pp-persona-classic {
+  --stamp-kicker: 11px;
+  --stamp-name: 30px;
+  --stamp-pad-y: 7px;
+  --stamp-pad-x: 14px;
+  --stamp-border: 2.5px;
+  top: 8px;
+}
+
+.poster[data-theme='vintage'] .pp-persona-classic {
+  --stamp-rotate: -6deg;
+}
+
+/* ---------- Cinema Ticket ---------- */
+
+.poster[data-layout='ticket'] {
+  background: var(--p-accent);
+  color: var(--p-ink);
+}
+
+.poster[data-layout='ticket'][data-format='story'] {
+  padding: 76px 64px;
+  --tk-radius: 26px;
+  --tk-pad: 56px;
+  --tk-band-h: 84px;
+  --tk-band-size: 24px;
+  --tk-meta-size: 19px;
+  --tk-title-h: 300px;
+  --tk-sub-size: 42px;
+  --tk-gap: 34px;
+  --tk-cell-label: 16px;
+  --tk-cell-value: 54px;
+  --tk-cell-pad: 22px;
+  --tk-head-size: 17px;
+  --tk-bars-h: 150px;
+  --tk-bar-label: 15px;
+  --tk-row: 56px;
+  --tk-film-size: 26px;
+  --tk-film-meta: 18px;
+  --star-size: 22px;
+  --tk-notch: 60px;
+}
+
+.poster[data-layout='ticket'][data-format='feed'] {
+  padding: 56px;
+  --tk-radius: 22px;
+  --tk-pad: 44px;
+  --tk-band-h: 70px;
+  --tk-band-size: 19px;
+  --tk-meta-size: 15px;
+  --tk-title-h: 190px;
+  --tk-sub-size: 30px;
+  --tk-gap: 22px;
+  --tk-cell-label: 13px;
+  --tk-cell-value: 36px;
+  --tk-cell-pad: 16px;
+  --tk-head-size: 14px;
+  --tk-bars-h: 92px;
+  --tk-bar-label: 12px;
+  --tk-row: 48px;
+  --tk-film-size: 21px;
+  --tk-film-meta: 14px;
+  --star-size: 17px;
+  --tk-notch: 50px;
+}
+
+.tk {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--p-bg);
+  border-radius: var(--tk-radius);
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.28));
+}
+
+.poster[data-format='feed'] .tk {
+  flex-direction: row;
+}
+
+.tk-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--tk-pad) calc(var(--tk-pad) * 0.7);
+  overflow: hidden;
+}
+
+.tk-band {
+  flex: none;
+  height: var(--tk-band-h);
+  margin: 0 calc(var(--tk-pad) * -1);
+  padding: 0 var(--tk-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--p-ink);
+  color: var(--p-bg);
+  border-radius: var(--tk-radius) var(--tk-radius) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--tk-band-size);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.poster[data-format='feed'] .tk-band {
+  border-radius: var(--tk-radius) 0 0 0;
+}
+
+.tk-meta {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: calc(var(--tk-meta-size) * 1.1) 0;
+  border-bottom: 2px dashed var(--p-line);
+  font-family: var(--font-mono);
+  font-size: var(--tk-meta-size);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+  white-space: nowrap;
+}
+
+.tk-titleblock {
+  flex: none;
+  height: var(--tk-title-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-bottom: calc(var(--tk-gap) * 0.8);
+}
+
+.tk-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.tk-subtitle {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--tk-sub-size);
+  line-height: 1.1;
+  color: var(--p-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-grid {
+  flex: none;
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border: 2px solid var(--p-ink);
+  border-radius: 6px;
+}
+
+.tk-cell {
+  min-width: 0;
+  padding: var(--tk-cell-pad) calc(var(--tk-cell-pad) * 0.9);
+  border-left: 2px solid var(--p-ink);
+}
+
+.tk-cell:first-child {
+  border-left: 0;
+}
+
+.tk-cell dt {
+  font-family: var(--font-mono);
+  font-size: var(--tk-cell-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+  white-space: nowrap;
+}
+
+.tk-cell dd {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--tk-cell-value);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-cell[data-accent='true'] dd {
+  color: var(--p-accent);
+}
+
+.tk-section {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: var(--tk-gap);
+}
+
+.tk-section-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: calc(var(--tk-head-size) * 0.9);
+  font-family: var(--font-mono);
+  font-size: var(--tk-head-size);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tk-dots {
+  flex: 1;
+  height: 3px;
+  background-image: radial-gradient(circle, var(--p-muted) 1.3px, transparent 1.6px);
+  background-size: 9px 3px;
+  opacity: 0.7;
+}
+
+.tk-bars {
+  height: var(--tk-bars-h);
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.tk-bar-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.tk-bar {
+  width: 100%;
+  max-width: 60px;
+  background: repeating-linear-gradient(0deg, var(--p-bar) 0 6px, transparent 6px 9px);
+}
+
+.tk-bar[data-top='true'] {
+  background: repeating-linear-gradient(0deg, var(--p-accent) 0 6px, transparent 6px 9px);
+}
+
+.tk-bar-col span {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--tk-bar-label);
+  color: var(--p-muted);
+  white-space: nowrap;
+}
+
+.tk-film-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--p-ink);
+}
+
+.tk-film {
+  height: var(--tk-row);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1.5px dashed var(--p-line);
+  font-family: var(--font-mono);
+}
+
+.tk-film-rank {
+  flex: none;
+  font-size: var(--tk-film-meta);
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+.tk-film-name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--tk-film-size);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-film-year {
+  flex: none;
+  font-size: var(--tk-film-meta);
+  color: var(--p-muted);
+}
+
+/* The perforation: a dashed line with a punched notch at each end. */
+.tk-perf {
+  flex: none;
+  position: relative;
+  height: 4px;
+  margin: 0 calc(var(--tk-notch) * 0.75);
+  background-image: repeating-linear-gradient(90deg, var(--p-line) 0 14px, transparent 14px 26px);
+}
+
+.tk-notch {
+  position: absolute;
+  width: var(--tk-notch);
+  height: var(--tk-notch);
+  border-radius: 50%;
+  background: var(--p-accent);
+  top: calc(var(--tk-notch) * -0.5 + 2px);
+}
+
+.tk-notch-a {
+  left: calc(var(--tk-notch) * -1.25);
+}
+
+.tk-notch-b {
+  right: calc(var(--tk-notch) * -1.25);
+}
+
+.poster[data-format='feed'] .tk-perf {
+  height: auto;
+  width: 4px;
+  margin: calc(var(--tk-notch) * 0.75) 0;
+  background-image: repeating-linear-gradient(180deg, var(--p-line) 0 14px, transparent 14px 26px);
+}
+
+.poster[data-format='feed'] .tk-notch {
+  top: auto;
+  left: calc(var(--tk-notch) * -0.5 + 2px);
+  right: auto;
+}
+
+.poster[data-format='feed'] .tk-notch-a {
+  top: calc(var(--tk-notch) * -1.25);
+}
+
+.poster[data-format='feed'] .tk-notch-b {
+  bottom: calc(var(--tk-notch) * -1.25);
+}
+
+/* The stub. */
+.tk-stub {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.poster[data-format='story'] .tk-stub {
+  height: 290px;
+  padding: 24px var(--tk-pad) 30px;
+}
+
+.poster[data-format='feed'] .tk-stub {
+  width: 262px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 26px 34px;
+  gap: 20px;
+}
+
+.pp-persona-ticket {
+  --stamp-rotate: -7deg;
+  --stamp-fill: transparent;
+  white-space: normal;
+}
+
+.poster[data-format='story'] .pp-persona-ticket {
+  --stamp-kicker: 14px;
+  --stamp-name: 46px;
+  --stamp-tag: 17px;
+  --stamp-pad-y: 14px;
+  --stamp-pad-x: 22px;
+  max-width: 440px;
+}
+
+.poster[data-format='feed'] .pp-persona-ticket {
+  --stamp-kicker: 10px;
+  --stamp-name: 30px;
+  --stamp-tag: 13px;
+  --stamp-pad-y: 10px;
+  --stamp-pad-x: 12px;
+  --stamp-border: 2.5px;
+  --stamp-rotate: -9deg;
+  max-width: 206px;
+  align-self: center;
+}
+
+.tk-admit {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  line-height: 0.9;
+  color: var(--p-accent);
+  font-size: 92px;
+  text-transform: uppercase;
+}
+
+.poster[data-format='feed'] .tk-admit {
+  font-size: 54px;
+  align-items: center;
+}
+
+.tk-code {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  color: var(--p-ink);
+}
+
+.poster[data-format='feed'] .tk-code {
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  justify-content: flex-end;
+}
+
+.tk .pp-barcode {
+  display: block;
+  width: 420px;
+  height: 120px;
+}
+
+.poster[data-format='feed'] .tk .pp-barcode {
+  width: 96px;
+  height: 100%;
+  max-height: 420px;
+  flex: 1;
+  min-height: 0;
+}
+
+.tk-serial {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.3em;
+  color: var(--p-muted);
+  white-space: nowrap;
+}
+
+.poster[data-format='feed'] .tk-serial {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.tk-mark {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.poster[data-format='feed'] .tk-mark {
+  font-size: 24px;
+}
+
+.tk-mark b {
+  font-weight: 400;
+  color: var(--p-accent);
+}
+
+/* ---------- Receipt ---------- */
+
+.poster[data-layout='receipt'] {
+  background: var(--p-accent);
+  align-items: center;
+  justify-content: center;
+}
+
+.poster[data-layout='receipt'][data-format='story'] {
+  padding: 56px 0;
+  --rc-width: 820px;
+  --rc-pad-y: 40px;
+  --rc-pad-x: 58px;
+  --rc-size: 24px;
+  --rc-row: 37px;
+  --rc-brand: 54px;
+  --rc-sub: 30px;
+  --rc-small: 17px;
+  --rc-bars-h: 118px;
+  --rc-edge: 18px;
+}
+
+.poster[data-layout='receipt'][data-format='feed'] {
+  padding: 34px 0;
+  --rc-width: 680px;
+  --rc-pad-y: 26px;
+  --rc-pad-x: 46px;
+  --rc-size: 18px;
+  --rc-row: 28px;
+  --rc-brand: 38px;
+  --rc-sub: 22px;
+  --rc-small: 13px;
+  --rc-bars-h: 70px;
+  --rc-edge: 14px;
+}
+
+.rc {
+  width: var(--rc-width);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.22));
+}
+
+.rc-edge {
+  flex: none;
+  height: var(--rc-edge);
+  background-repeat: repeat-x;
+  background-size: calc(var(--rc-edge) * 2) var(--rc-edge);
+}
+
+.rc-edge-top {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18' preserveAspectRatio='none'%3E%3Cpolygon points='0,18 18,0 36,18' fill='%23fbfaf6'/%3E%3C/svg%3E");
+  background-position: 0 100%;
+}
+
+.rc-edge-bottom {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 18,18 36,0' fill='%23fbfaf6'/%3E%3C/svg%3E");
+  background-position: 0 0;
+}
+
+.rc-paper {
+  min-height: 0;
+  overflow: hidden;
+  background: var(--p-bg);
+  padding: var(--rc-pad-y) var(--rc-pad-x);
+  font-family: var(--font-mono);
+  font-size: var(--rc-size);
+  line-height: var(--rc-row);
+  text-transform: uppercase;
+  color: var(--p-ink);
+}
+
+.rc-paper p {
+  margin: 0;
+}
+
+.rc-head {
+  text-align: center;
+}
+
+.rc-brand {
+  font-size: var(--rc-brand);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.rc-center {
+  text-align: center;
+}
+
+.rc-small {
+  font-size: var(--rc-small);
+  line-height: 1.6;
+  color: var(--p-muted);
+  letter-spacing: 0.08em;
+}
+
+.rc-rule {
+  height: 0;
+  margin: calc(var(--rc-row) * 0.35) 0;
+  border-top: 2px dashed var(--p-ink);
+  opacity: 0.75;
+}
+
+.rc-rule-double {
+  border-top: 5px double var(--p-ink);
+  opacity: 1;
+}
+
+.rc-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.rc-line > span:first-child,
+.rc-line > span:last-child {
+  flex: none;
+}
+
+.rc-leader {
+  flex: 1;
+  min-width: 10px;
+  border-bottom: 2px dotted var(--p-muted);
+  opacity: 0.45;
+  transform: translateY(-0.3em);
+}
+
+.rc-line[data-strong='true'] {
+  font-size: calc(var(--rc-size) * 1.45);
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.rc-titleblock {
+  text-align: center;
+  padding: calc(var(--rc-row) * 0.2) 0;
+}
+
+.rc-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.rc-subtitle {
+  margin-top: 8px !important;
+  font-size: var(--rc-sub);
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-row {
+  display: flex;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.rc-row-head {
+  font-weight: 700;
+}
+
+.rc-qty {
+  flex: none;
+  width: 2.6em;
+}
+
+.rc-item {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-amt {
+  flex: none;
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+
+.rc-film .rc-amt {
+  display: flex;
+  align-items: center;
+}
+
+.rc-bars {
+  height: var(--rc-bars-h);
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.rc-bar-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.rc-bar {
+  width: 100%;
+  max-width: 44px;
+  background: repeating-linear-gradient(90deg, var(--p-ink) 0 3px, transparent 3px 5px);
+}
+
+.rc-bar-col span {
+  flex: none;
+  font-size: var(--rc-small);
+  line-height: 1.2;
+  color: var(--p-muted);
+}
+
+.rc-foot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'stamp thanks'
+    'stamp code'
+    'stamp nums'
+    'mark mark';
+  align-items: center;
+  column-gap: 26px;
+  padding-top: calc(var(--rc-row) * 0.3);
+}
+
+.rc-foot .pp-persona {
+  grid-area: stamp;
+}
+
+.rc-thanks {
+  grid-area: thanks;
+  font-weight: 700;
+}
+
+.rc-barcode {
+  grid-area: code;
+  display: block;
+  width: 100%;
+  height: calc(var(--rc-row) * 2.2);
+}
+
+.rc-foot > .rc-small:not([data-testid]) {
+  grid-area: nums;
+}
+
+.rc-foot > [data-testid='watermark'] {
+  grid-area: mark;
+  margin-top: calc(var(--rc-row) * 0.3);
+}
+
+/* No persona: the footer is one centred column. */
+.rc-foot[data-stamp='false'] {
+  grid-template-columns: 1fr;
+  grid-template-areas: 'thanks' 'code' 'nums' 'mark';
+}
+
+.pp-persona-receipt {
+  --stamp-rotate: -8deg;
+  color: var(--p-ink);
+  white-space: normal;
+  align-items: center;
+  text-align: center;
+  opacity: 0.88;
+}
+
+.poster[data-format='story'] .pp-persona-receipt {
+  --stamp-kicker: 12px;
+  --stamp-name: 34px;
+  --stamp-tag: 14px;
+  --stamp-pad-y: 12px;
+  --stamp-pad-x: 16px;
+  max-width: 250px;
+}
+
+.poster[data-format='feed'] .pp-persona-receipt {
+  --stamp-kicker: 9px;
+  --stamp-name: 24px;
+  --stamp-tag: 11px;
+  --stamp-pad-y: 8px;
+  --stamp-pad-x: 10px;
+  --stamp-border: 2.5px;
+  max-width: 196px;
+}
+
+.pp-persona-receipt .pp-persona-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.pp-dots {
+  display: inline-flex;
+  gap: calc(var(--rc-size, 24px) * 0.16);
+  vertical-align: -0.12em;
+}
+
+.pp-dots svg {
+  width: calc(var(--rc-size, 24px) * 0.78);
+  height: calc(var(--rc-size, 24px) * 0.78);
+  display: block;
+}
