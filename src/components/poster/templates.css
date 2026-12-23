@@ -870,3 +870,29 @@
   height: calc(var(--rc-size, 24px) * 0.78);
   display: block;
 }
+
+
+/*
+ * v2.1 Quick Mode: a Top 4 has at most four films, so the list rows grow to fill the space a long list
+ * would use. Only Quick Mode posters carry data-quick, so file-based posters are unchanged.
+ */
+.poster[data-quick='true'][data-layout='ticket'][data-format='story'] {
+  --tk-row: 92px;
+  --tk-film-size: 36px;
+  --tk-film-meta: 22px;
+  --star-size: 28px;
+}
+
+.poster[data-quick='true'][data-layout='ticket'][data-format='feed'] {
+  --tk-row: 62px;
+  --tk-film-size: 25px;
+  --tk-film-meta: 16px;
+  --star-size: 20px;
+}
+
+.poster[data-quick='true'][data-format='story'] .pp-body {
+  --film-row: 82px;
+  --film-title: 44px;
+  --film-meta: 21px;
+  --star-size: 28px;
+}

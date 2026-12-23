@@ -29,7 +29,7 @@ export function TicketLayout({ stats, settings, data }: LayoutProps) {
   const serial = serialNumber(stats.uniqueFilms)
   const seed = `${title}|${stats.uniqueFilms}|${settings.year}`
   const vertical = format.key === 'feed'
-  const topRated = stats.highlights.mode === 'top-rated'
+  const topRated = data.ratedList
   const ratingItem = items.find((i) => i.kind === 'rating')
 
   return (
@@ -92,7 +92,7 @@ export function TicketLayout({ stats, settings, data }: LayoutProps) {
                   <span className="tk-film-rank">{String(i + 1).padStart(2, '0')}</span>
                   <span className="tk-film-name">{film.name}</span>
                   {film.year && <span className="tk-film-year">{film.year}</span>}
-                  {topRated ? <Stars rating={film.rating} /> : film.date && <span className="tk-film-year">{shortDate(film.date)}</span>}
+                  {topRated ? film.rating !== null && <Stars rating={film.rating} /> : film.date && <span className="tk-film-year">{shortDate(film.date)}</span>}
                 </li>
               ))}
             </ol>

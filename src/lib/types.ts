@@ -1,8 +1,9 @@
 /**
  * Which Letterboxd export a file looks like, judged from its headers.
  * 'archive' is several files of the export merged into one (diary, ratings and watched).
+ * 'quick' is a Top 4 typed in by hand in Quick Mode, with no file at all.
  */
-export type ExportKind = 'diary' | 'reviews' | 'ratings' | 'watched' | 'archive'
+export type ExportKind = 'diary' | 'reviews' | 'ratings' | 'watched' | 'archive' | 'quick'
 
 /** A calendar date with no time zone, so it never shifts by a day. */
 export interface SimpleDate {
@@ -48,6 +49,24 @@ export interface ParsedExport {
   skippedRows: number
   /** Set when several export files were merged into this one. */
   merge?: MergeSummary
+  /** Set for a Quick Mode Top 4 typed in by hand. */
+  quick?: QuickMeta
+}
+
+/** A persona stamp picked or written in Quick Mode. */
+export interface ChosenPersona {
+  /** One of the curated persona ids, or 'custom' for one the user wrote. */
+  id: string
+  name: string
+  tagline: string
+}
+
+/** What Quick Mode adds to the films themselves. */
+export interface QuickMeta {
+  /** Display name or handle, as typed. Empty when left out. */
+  handle: string
+  /** The stamp they chose, or null for no stamp. */
+  persona: ChosenPersona | null
 }
 
 /** What merging diary.csv, ratings.csv and watched.csv did, for the notice and the stats view. */

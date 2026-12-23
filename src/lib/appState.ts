@@ -1,7 +1,8 @@
 import type { LetterboxdStats } from './computeStats'
 import type { ParsedExport, ParseErrorInfo } from './types'
 
-export type DataSource = 'upload' | 'sample'
+/** 'quick': a Top 4 typed into the Quick Mode form, with no file. */
+export type DataSource = 'upload' | 'sample' | 'quick'
 
 export interface ReadyState {
   status: 'ready'

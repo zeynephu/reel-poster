@@ -12,7 +12,9 @@ poster on the right (stacked on phones, poster first).
 
 **Step 3:** PNG export and polish.
 
-**v2.0 (this version):** a more shareable, "Wrapped for Letterboxd" poster, still 100% in the browser.
+**v2.1 (this version):** less friction getting started, above all on phones. See below.
+
+**v2.0:** a more shareable, "Wrapped for Letterboxd" poster, still 100% in the browser.
 
 - **Smart ZIP merger:** drop the whole export `.zip` and the app reads `diary.csv`, `ratings.csv` and
   `watched.csv` together, so films you only rated or ticked as watched still count. Diary rows are kept as
@@ -74,6 +76,41 @@ poster on the right (stacked on phones, poster first).
   ratings the list shows recently watched films.
 - The step 1 stats stay available under "All stats".
 
+## v2.1: quick start
+
+- **Open Letterboxd Export Page →** sits inside the upload area and at the top of the *How do I get my CSV?*
+  dialog. It is a plain link to `https://letterboxd.com/settings/data/` (`target="_blank"`,
+  `rel="noopener noreferrer"`), with a note that it opens their Letterboxd settings in a new tab, where
+  **Export your data** downloads the `.zip` in one tap, even on a phone. The link sends nothing from this app.
+  In the upload area it sits below the part that opens the file picker, so it is never a link inside a button,
+  and a drop anywhere in the dashed area still works.
+- **Quick Mode (Top 4, no upload):** under the upload area, *Don't want to export? Build a Top 4 poster manually*
+  opens a short form: an optional display name or handle, up to four films (title, optional year, optional
+  rating from ½ to 5 stars), and an optional persona stamp (any of the eight personas, *No stamp*, or
+  *Write my own…* with a name and tagline). **Generate Poster** goes straight to the usual workspace, so all
+  five looks (Editorial, Midnight, Vintage, Cinema Ticket, Receipt), both formats and the High-res and
+  Standard PNG export work as they do for a file.
+  - The films become a small export of kind `quick` (`src/lib/quickMode.ts`), so nothing downstream needs a
+    second code path. Their order is kept as typed (list mode `favourites`), not sorted by rating.
+  - Title: *My Top 4*, or *Zeynep's Top 4* with a name (the count follows the films). Subtitle: *All-time
+    favourites*. The masthead says *Letterboxd · Top 4* and *Hand-picked*; the footer says *A hand-picked
+    Top 4*; the receipt's cashier is the name.
+  - The stats band shows Favourites, the average of the ratings given and the favourite decade. Sections the
+    form can't fill lock off with a hint (no ratings: no badge; no years: no decade chart). Films without a
+    rating show no stars.
+  - The persona stamp shows the persona picked, never one computed from four films. *No stamp* starts with the
+    switch off; the switch still works.
+  - There is no Year filter and no All stats tab for a Top 4. **Edit films** goes back to the form with
+    everything as typed; **Upload a CSV instead** swaps in a real export; **Start over** clears the form.
+  - Checks: at least one film; years are four digits from 1870 to five years ahead (letters can't be typed);
+    the same film (title + year) twice is flagged; a custom persona needs a name. Focus moves to the first
+    thing to fix.
+- **Phone walkthrough** in the help dialog: three steps (open the export page, tap Export your data, drop
+  the .zip here) beside a slot for a looping screen recording. Put a GIF at `public/guide-mobile.gif` and it
+  shows there. Until then, or if it fails to load, a drawn phone plays the three steps in a CSS loop
+  (still on its first frame for people who turn off motion). The GIF is loaded off screen first, so a
+  missing file never shows as a broken image.
+
 ## Run it
 
 ```bash
@@ -111,7 +148,8 @@ src/
     readExportFile.ts      File checks (type, size), whole-export ZIP reading, then parse and merge
     mergeExports.ts        merges diary, ratings and watched by Name + Year
     yearFilter.ts          years in the data, filtering by watch year
-    persona.ts             the Cinephile Persona rules
+    persona.ts             the Cinephile Persona rules (and the list Quick Mode picks from)
+    quickMode.ts           Quick Mode: form checks and the Top 4 as an export of kind 'quick'
     heatmap.ts             the activity calendar (weeks, levels, streaks)
     exportPoster.ts        PNG export: sizes, file names, font wait, render, size check
     saveFile.ts            saves the PNG: browser download, or the claude.ai host's downloads capability
@@ -124,7 +162,10 @@ src/
     __tests__/             parser, stats, file and reducer tests
   components/
     Landing.tsx            hero, upload, sample buttons, privacy note
-    UploadZone.tsx         drag-and-drop + keyboard-accessible picker
+    UploadZone.tsx         drag-and-drop + keyboard-accessible picker, with the export page link
+    ExportShortcut.tsx     "Open Letterboxd Export Page →" link and its note
+    QuickModeForm.tsx      the Quick Mode Top 4 form
+    guide/MobileGuide.tsx  phone walkthrough in the help dialog (GIF slot, drawn phone fallback)
     Workspace.tsx          split screen once data is loaded (poster / all stats), Upload Different CSV
     HelpModal.tsx          "How do I get my CSV?" dialog
     Modal.tsx              accessible dialog (Escape, backdrop, focus trap, focus return, scroll lock)
@@ -146,6 +187,7 @@ src/
   __tests__/Workspace.test.tsx  poster workspace UI tests
   __tests__/Step3.test.tsx  ZIP drop, Upload Different CSV, help dialog, export button states
   __tests__/V2.test.tsx  year filter, persona stamp, ticket and receipt templates, heatmap, template export
+  __tests__/QuickMode.test.tsx  export link, phone walkthrough, Quick Mode form, templates and export
 scripts/genfonts.mjs       regenerates src/lib/fontFaces.ts
 ```
 

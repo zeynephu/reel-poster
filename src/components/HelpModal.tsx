@@ -1,4 +1,6 @@
 import { useRef, useState, type RefObject } from 'react'
+import { ExportShortcut } from './ExportShortcut'
+import { MobileGuide } from './guide/MobileGuide'
 import { Modal } from './Modal'
 
 const FILES: { name: string; gives: string }[] = [
@@ -34,6 +36,8 @@ export function HelpModal({ open, onClose, returnFocusRef }: { open: boolean; on
   return (
     <Modal open={open} title="How do I get my CSV?" onClose={onClose} returnFocusRef={returnFocusRef}>
       <div className="space-y-5 text-sm leading-relaxed text-ink/85">
+        <ExportShortcut />
+
         <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-ink">
           <span className="font-semibold">Tip: diary.csv gives the best results.</span> It has the date you watched each film, your
           rating and your rewatches, so every chart on the poster fills in.
@@ -57,6 +61,8 @@ export function HelpModal({ open, onClose, returnFocusRef }: { open: boolean; on
             </li>
           ))}
         </ol>
+
+        <MobileGuide />
 
         <div>
           <p className="mb-2 font-semibold text-ink">Which file does what</p>

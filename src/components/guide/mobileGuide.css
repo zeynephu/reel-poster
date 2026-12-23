@@ -1,0 +1,363 @@
+/* The phone walkthrough in the help dialog. Three frames, 3 seconds each, on a 9 second loop. */
+
+.mg-slot {
+  flex: none;
+  width: 148px;
+}
+
+.mg-media {
+  display: block;
+  width: 148px;
+  height: auto;
+  border-radius: 22px;
+  border: 1px solid var(--color-line);
+}
+
+.mg-phone {
+  position: relative;
+  width: 148px;
+  height: 276px;
+  padding: 10px 8px 26px;
+  border-radius: 26px;
+  background: var(--color-ink);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.5);
+}
+
+.mg-notch {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 40px;
+  height: 7px;
+  margin-left: -20px;
+  border-radius: 99px;
+  background: #000;
+  z-index: 2;
+}
+
+.mg-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--color-card);
+}
+
+.mg-frame {
+  position: absolute;
+  inset: 0;
+  padding: 26px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  animation: mg-show 9s infinite;
+}
+
+.mg-frame-1 {
+  animation-delay: 0s;
+}
+.mg-frame-2 {
+  animation-delay: 3s;
+}
+.mg-frame-3 {
+  animation-delay: 6s;
+}
+
+@keyframes mg-show {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  4%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+.mg-url {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--color-muted);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 99px;
+  padding: 3px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mg-line {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+.mg-w70 {
+  width: 70%;
+}
+.mg-w60 {
+  width: 60%;
+}
+.mg-w50 {
+  width: 50%;
+}
+
+.mg-btn {
+  margin: 6px 0;
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* A finger tap: a ring that grows and fades over the button. */
+.mg-tap {
+  position: absolute;
+  left: 50%;
+  top: 92px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  animation: mg-tap 3s infinite;
+}
+.mg-tap-3 {
+  top: 70px;
+}
+
+@keyframes mg-tap {
+  0%,
+  25% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.mg-sheet {
+  margin-top: auto;
+  margin-bottom: 18px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mg-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mg-file-icon,
+.mg-drop-zip {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--color-paper);
+  background: var(--color-accent);
+  border-radius: 4px;
+  padding: 5px 4px;
+}
+
+.mg-file-name {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mg-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+.mg-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-ink);
+  transform-origin: left;
+  animation: mg-fill 9s infinite;
+  animation-delay: 3s;
+}
+
+@keyframes mg-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  18%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.mg-done {
+  font-size: 8px;
+  font-weight: 600;
+  color: #047857;
+}
+
+.mg-app {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--color-ink);
+}
+.mg-app b {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.mg-drop {
+  height: 70px;
+  border: 1.5px dashed var(--color-line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.mg-drop-zip {
+  animation: mg-drop 9s infinite;
+  animation-delay: 6s;
+}
+
+@keyframes mg-drop {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  8%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.mg-drop-text {
+  font-size: 7px;
+  color: var(--color-muted);
+}
+
+.mg-poster {
+  margin-top: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f4f0e8;
+  border: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mg-poster span {
+  height: 5px;
+  border-radius: 2px;
+  background: #2a2824;
+}
+.mg-poster span:first-child {
+  height: 10px;
+  width: 75%;
+}
+.mg-poster span:nth-child(2) {
+  width: 55%;
+  background: var(--color-accent);
+}
+
+.mg-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.mg-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.3);
+  animation: mg-dot 9s infinite;
+}
+.mg-dot-2 {
+  animation-delay: 3s;
+}
+.mg-dot-3 {
+  animation-delay: 6s;
+}
+
+@keyframes mg-dot {
+  0%,
+  33% {
+    background: #fff;
+  }
+  34%,
+  100% {
+    background: rgb(255 255 255 / 0.3);
+  }
+}
+
+.mg-step-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-ink);
+}
+
+/* Without motion: the first frame stays, and the list beside it tells the rest. */
+@media (prefers-reduced-motion: reduce) {
+  .mg-frame,
+  .mg-tap,
+  .mg-progress span,
+  .mg-drop-zip,
+  .mg-dot {
+    animation: none;
+  }
+  .mg-frame-1 {
+    opacity: 1;
+  }
+  .mg-tap {
+    opacity: 0;
+  }
+  .mg-dot-1 {
+    background: #fff;
+  }
+}

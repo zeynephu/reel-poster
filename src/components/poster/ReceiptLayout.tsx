@@ -29,7 +29,10 @@ function Line({ left, right, strong = false, testId }: { left: string; right: Re
 export function ReceiptLayout({ stats, settings, data }: LayoutProps) {
   const { visible, items, title, subtitle, persona, decades, maxDecade, films } = data
   const serial = serialNumber(stats.uniqueFilms)
-  const topRated = stats.highlights.mode === 'top-rated'
+  const topRated = data.ratedList
+  // A long name is cut so the cashier line stays on one line of the receipt.
+  const rawHandle = stats.quick?.handle ?? ''
+  const handle = [...rawHandle].length > 16 ? `${[...rawHandle].slice(0, 15).join('').trimEnd()}…` : rawHandle
   const rating = visible.rating ? stats.rating : null
   const latest = stats.activity ? [...stats.activity.byYear].pop() : null
   const decadeItem = items.find((i) => i.id === 'decade')
@@ -45,7 +48,7 @@ export function ReceiptLayout({ stats, settings, data }: LayoutProps) {
         </div>
         <div className="rc-rule" />
         <Line left={`Order #${serial}`} right={settings.year === 'all' ? 'All time' : String(settings.year)} />
-        <Line left="Cashier: Letterboxd" right={latest ? data.period : 'Undated'} />
+        <Line left={`Cashier: ${handle || 'Letterboxd'}`} right={latest || stats.quick ? data.period : 'Undated'} />
         <div className="rc-rule" />
 
         <div className="rc-titleblock">
@@ -70,7 +73,7 @@ export function ReceiptLayout({ stats, settings, data }: LayoutProps) {
                   {film.name}
                   {film.year ? ` (${film.year})` : ''}
                 </span>
-                <span className="rc-amt">{topRated ? <Dots rating={film.rating} /> : receiptDate(film.date)}</span>
+                <span className="rc-amt">{topRated ? film.rating !== null && <Dots rating={film.rating} /> : receiptDate(film.date)}</span>
               </div>
             ))}
             <div className="rc-rule" />
@@ -113,7 +116,7 @@ export function ReceiptLayout({ stats, settings, data }: LayoutProps) {
           <p className="rc-center rc-small">{serial} {settings.year === 'all' ? '0000' : settings.year} {String(stats.totalEntries).padStart(4, '0')}</p>
           {settings.watermark && (
             <p className="rc-center rc-small" data-testid="watermark">
-              Made with Reel/Poster from a Letterboxd export
+              {stats.quick ? 'Made with Reel/Poster' : 'Made with Reel/Poster from a Letterboxd export'}
             </p>
           )}
         </div>

@@ -21,10 +21,12 @@ export function exportSize(format: Pick<FormatSpec, 'width' | 'height'>, scale: 
   return { width: format.width * scale, height: format.height * scale }
 }
 
-/** Lower-case, ASCII, dash-separated, at most 40 characters. "Kış Uykusu!" becomes "kis-uykusu". */
+/** Lower-case, ASCII, dash-separated, at most 40 characters. "Kış Uykusu!" becomes "kis-uykusu". Apostrophes are dropped. */
 export function slugify(text: string): string {
   return text
     .replace(/ı/g, 'i')
+    // "Zeynep’s Top 4" becomes "zeyneps-top-4", not "zeynep-s-top-4".
+    .replace(/['’]/g, '')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()

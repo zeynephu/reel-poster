@@ -20,7 +20,8 @@ export interface ExportPart {
 }
 
 /** Diary (or reviews) first, then ratings, then watched. */
-const ROLE_ORDER: Record<ParsedExport['kind'], number> = { diary: 0, reviews: 0, archive: 0, ratings: 1, watched: 2 }
+// A Quick Mode Top 4 is never merged with export files; it only appears here so every kind has a place.
+const ROLE_ORDER: Record<ParsedExport['kind'], number> = { diary: 0, reviews: 0, archive: 0, ratings: 1, watched: 2, quick: 3 }
 
 function orColumns(parts: ExportPart[]): ColumnPresence {
   const columns = { ...parts[0].data.columns }

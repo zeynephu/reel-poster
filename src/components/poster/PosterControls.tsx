@@ -33,6 +33,8 @@ interface PosterControlsProps {
   allTimeSubtitle?: string
   /** The persona the current stats give, named next to its switch. */
   persona?: Persona | null
+  /** A Quick Mode Top 4: no year filter, and the hints speak of the form rather than a file. */
+  quick?: boolean
 }
 
 function Group({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
@@ -179,6 +181,7 @@ export function PosterControls({
   undated = 0,
   allTimeSubtitle = '',
   persona = null,
+  quick = false,
 }: PosterControlsProps) {
   const name = useId()
   const theme = THEMES[settings.themeId]
@@ -188,19 +191,21 @@ export function PosterControls({
 
   return (
     <div className="space-y-5">
-      <Group title="Year" aside={years.length === 0 ? 'No dates in this file' : undefined}>
-        {years.length > 0 ? (
-          <YearFilter
-            years={years}
-            value={settings.year}
-            undated={undated}
-            label="Year filter"
-            onChange={(year: Year) => dispatch({ type: 'set-year', year, allTimeSubtitle })}
-          />
-        ) : (
-          <p className="text-xs text-muted">This file has no watch dates, so the poster covers All Time.</p>
-        )}
-      </Group>
+      {!quick && (
+        <Group title="Year" aside={years.length === 0 ? 'No dates in this file' : undefined}>
+          {years.length > 0 ? (
+            <YearFilter
+              years={years}
+              value={settings.year}
+              undated={undated}
+              label="Year filter"
+              onChange={(year: Year) => dispatch({ type: 'set-year', year, allTimeSubtitle })}
+            />
+          ) : (
+            <p className="text-xs text-muted">This file has no watch dates, so the poster covers All Time.</p>
+          )}
+        </Group>
+      )}
 
       <Group title="Format">
         <div className="grid grid-cols-2 gap-2">
@@ -310,21 +315,21 @@ export function PosterControls({
         <div className="divide-y divide-line">
           <Switch
             label="Average rating badge"
-            hint={availability.rating ? undefined : 'This file has no ratings'}
+            hint={availability.rating ? undefined : quick ? 'Rate a film in the form to show this' : 'This file has no ratings'}
             checked={settings.sections.rating && availability.rating}
             disabled={!availability.rating}
             onChange={setSection('rating')}
           />
           <Switch
             label="Release decade chart"
-            hint={availability.decades ? undefined : 'This file has no release years'}
+            hint={availability.decades ? undefined : quick ? 'Add release years in the form to show this' : 'This file has no release years'}
             checked={settings.sections.decades && availability.decades}
             disabled={!availability.decades}
             onChange={setSection('decades')}
           />
           <Switch
             label={filmToggleLabel(filmMode)}
-            hint={filmMode === 'top-rated' ? 'Your highest rated films' : 'No ratings, so your latest films are listed'}
+            hint={filmMode === 'favourites' ? 'Your Top 4, in your order' : filmMode === 'top-rated' ? 'Your highest rated films' : 'No ratings, so your latest films are listed'}
             checked={settings.sections.films && availability.films}
             disabled={!availability.films}
             onChange={setSection('films')}

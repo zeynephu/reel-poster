@@ -30,4 +30,5 @@ export const KIND_LABELS: Record<ExportKind, string> = {
   ratings: 'Ratings export',
   watched: 'Watched export',
   archive: 'Full archive',
+  quick: 'Quick Mode',
 }

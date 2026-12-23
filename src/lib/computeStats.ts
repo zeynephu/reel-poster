@@ -1,4 +1,4 @@
-import type { ExportKind, FilmEntry, ParsedExport, SimpleDate } from './types'
+import type { ExportKind, FilmEntry, ParsedExport, QuickMeta, SimpleDate } from './types'
 
 export const MONTH_NAMES = [
   'January',
@@ -60,9 +60,12 @@ export interface LetterboxdStats {
   /** Only for diary and reviews files, which record rewatches. */
   rewatchCount: number | null
   rating: RatingStats | null
-  highlights: { mode: 'top-rated' | 'recent' | 'file-order'; films: HighlightFilm[] }
+  /** 'favourites': a Quick Mode Top 4, kept in the order it was typed. */
+  highlights: { mode: 'top-rated' | 'recent' | 'file-order' | 'favourites'; films: HighlightFilm[] }
   activity: ActivityStats | null
   releases: ReleaseStats | null
+  /** Set for a Quick Mode Top 4: the name and persona typed in with the films. */
+  quick?: QuickMeta
 }
 
 /** Enough for the longest list a poster shows (the receipt). The stats view shows the first ten. */
@@ -245,6 +248,21 @@ export function computeStats(data: ParsedExport): LetterboxdStats {
 
   const rating = computeRating(entries, columns.rating)
   const recordsRewatches = kind === 'diary' || kind === 'reviews' || (kind === 'archive' && columns.rewatch)
+
+  if (kind === 'quick') {
+    // A hand-picked Top 4: the films stay in the order they were typed, not sorted by rating.
+    return {
+      kind,
+      totalEntries: entries.length,
+      uniqueFilms: uniqueFilms.length,
+      rewatchCount: null,
+      rating,
+      highlights: { mode: 'favourites', films: uniqueFilms.map(toHighlight) },
+      activity: null,
+      releases: computeReleases(uniqueFilms),
+      quick: data.quick ?? { handle: '', persona: null },
+    }
+  }
 
   return {
     kind,

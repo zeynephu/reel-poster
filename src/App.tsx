@@ -1,10 +1,11 @@
 import { useCallback, useReducer, useRef, useState } from 'react'
-import { Landing } from './components/Landing'
+import { Landing, type LandingMode } from './components/Landing'
 import { Workspace } from './components/Workspace'
 import { appReducer, initialState, type DataSource } from './lib/appState'
 import { computeStats } from './lib/computeStats'
 import { parseLetterboxdCsv } from './lib/parseLetterboxd'
-import type { PosterDesign } from './lib/poster'
+import { buildQuickExport, emptyQuickInput, type QuickInput } from './lib/quickMode'
+import { quickTitle, type PosterDesign } from './lib/poster'
 import { chooseDroppedFile, exportCsvsAmong, mergedNotice, readExportCsvs, readExportFile, zipNotice, type ReadOutcome } from './lib/readExportFile'
 import { getSampleCsv, SAMPLE_FILE_NAMES, type SampleShape } from './lib/sampleData'
 
@@ -14,6 +15,9 @@ export default function App() {
   const requestCounter = useRef(0)
   // Format, theme, accent and watermark carry over when you swap files.
   const [design, setDesign] = useState<PosterDesign | null>(null)
+  // Quick Mode: the landing shows its form, and the films typed so far survive a trip to the poster and back.
+  const [landingMode, setLandingMode] = useState<LandingMode>('upload')
+  const [quickDraft, setQuickDraft] = useState<QuickInput>(emptyQuickInput)
 
   const load = useCallback(async (fileName: string, source: DataSource, read: () => Promise<ReadOutcome>, notice: string | null = null) => {
     const requestId = ++requestCounter.current
@@ -56,8 +60,25 @@ export default function App() {
     [load],
   )
 
+  const onQuickSubmit = useCallback(
+    (draft: QuickInput) => {
+      const parsed = buildQuickExport(draft)
+      void load(quickTitle(parsed.quick?.handle ?? '', parsed.entries.length), 'quick', async () => ({ ok: true, data: parsed }))
+    },
+    [load],
+  )
+
   const reset = useCallback(() => {
     requestCounter.current++
+    setLandingMode('upload')
+    setQuickDraft(emptyQuickInput())
+    dispatch({ type: 'reset' })
+  }, [])
+
+  /** "Edit films": back to the Quick Mode form, with the films as they were typed. */
+  const editQuick = useCallback(() => {
+    requestCounter.current++
+    setLandingMode('quick')
     dispatch({ type: 'reset' })
   }, [])
 
@@ -93,6 +114,7 @@ export default function App() {
             onFiles={onFiles}
             onDismissReplaceError={dismissReplaceError}
             onReset={reset}
+            onEditQuick={editQuick}
           />
         ) : (
           <Landing
@@ -102,6 +124,11 @@ export default function App() {
             onFiles={onFiles}
             onSample={onSample}
             onDismissError={reset}
+            mode={landingMode}
+            onModeChange={setLandingMode}
+            quickDraft={quickDraft}
+            onQuickDraftChange={setQuickDraft}
+            onQuickSubmit={onQuickSubmit}
           />
         )}
       </main>

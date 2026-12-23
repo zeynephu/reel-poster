@@ -17,7 +17,8 @@ export type PersonaId =
   | 'curious-cinephile'
 
 export interface Persona {
-  id: PersonaId
+  /** 'custom' for one written by hand in Quick Mode. */
+  id: PersonaId | 'custom'
   name: string
   tagline: string
   /** The fact the persona was picked from, in plain words. Empty for the fallback. */
@@ -102,9 +103,22 @@ function countFrom(stats: LetterboxdStats, from: number): number {
 }
 
 export function computePersona(stats: LetterboxdStats): Persona {
+  // A Quick Mode poster wears the persona picked in the form, since four films say little on their own.
+  const chosen = stats.quick?.persona
+  if (chosen) {
+    const id = Object.hasOwn(NAMES, chosen.id) ? (chosen.id as PersonaId) : 'custom'
+    return { id, name: chosen.name, tagline: chosen.tagline, reason: 'Picked by you' }
+  }
   const best = personaCandidates(stats).reduce<Candidate | null>((top, c) => (!top || c.score > top.score ? c : top), null)
   if (!best) return { id: 'curious-cinephile', ...NAMES['curious-cinephile'], reason: '' }
   return { id: best.id, ...NAMES[best.id], reason: best.reason }
 }
 
 export const PERSONA_IDS = Object.keys(NAMES) as PersonaId[]
+
+/** The curated personas, in order, for the Quick Mode picker. */
+export const PERSONA_CHOICES: { id: PersonaId; name: string; tagline: string }[] = PERSONA_IDS.map((id) => ({ id, ...NAMES[id] }))
+
+/** Longest persona name and tagline the stamp has room for. */
+export const PERSONA_NAME_MAX = 24
+export const PERSONA_TAGLINE_MAX = 44

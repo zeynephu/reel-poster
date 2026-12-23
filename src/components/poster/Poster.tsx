@@ -49,6 +49,7 @@ export function Poster({ stats, settings, ref }: PosterProps) {
       data-theme={theme.id}
       data-layout={theme.layout}
       data-italic-title={theme.italicTitle}
+      data-quick={stats.kind === 'quick' || undefined}
       style={style}
       data-testid="poster"
     >
@@ -68,7 +69,7 @@ function ClassicLayout({ stats, settings, data }: LayoutProps) {
   const { theme, visible, items, title, subtitle, persona, decades, maxDecade, films } = data
   const split = visible.decades && visible.films
   // In the narrow 4:5 column a date and a year don't both fit beside the title, so the date wins.
-  const hideYear = settings.format === '4:5' && split && stats.highlights.mode !== 'top-rated'
+  const hideYear = settings.format === '4:5' && split && !data.ratedList
 
   return (
     <>
@@ -159,8 +160,8 @@ function ClassicLayout({ stats, settings, data }: LayoutProps) {
                   <span className="pp-film-rank">{String(i + 1).padStart(2, '0')}</span>
                   <span className="pp-film-name">{film.name}</span>
                   {film.year && !hideYear && <span className="pp-film-year">{film.year}</span>}
-                  {stats.highlights.mode === 'top-rated' ? (
-                    <Stars rating={film.rating} />
+                  {data.ratedList ? (
+                    film.rating !== null && <Stars rating={film.rating} />
                   ) : (
                     film.date && <span className="pp-film-meta">{shortDate(film.date)}</span>
                   )}
@@ -176,7 +177,7 @@ function ClassicLayout({ stats, settings, data }: LayoutProps) {
           <span className="pp-foot-mark">
             Reel<span>/</span>Poster
           </span>
-          <span>Made from a Letterboxd export</span>
+          <span>{data.credit}</span>
         </footer>
       )}
     </>

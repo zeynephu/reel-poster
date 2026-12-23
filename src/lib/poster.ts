@@ -204,17 +204,31 @@ export function defaultSubtitle(stats: LetterboxdStats): string {
   return first === last ? String(first) : `${first} – ${last}`
 }
 
+/** "My Top 4", or "Zeynep's Top 4" when Quick Mode has a name. */
+export function quickTitle(handle: string, count: number): string {
+  const name = handle.trim()
+  const top = `Top ${count}`
+  if (!name) return `My ${top}`
+  // A name ending in s takes a bare apostrophe ("James' Top 4").
+  const owner = /s$/i.test(name) ? `${name}’` : `${name}’s`
+  return cleanText(`${owner} ${top}`, TITLE_MAX)
+}
+
+export const QUICK_SUBTITLE = 'All-time favourites'
+
 export function initialPosterSettings(stats: LetterboxdStats): PosterSettings {
+  const quick = stats.quick
   return {
     format: '9:16',
     themeId: 'editorial',
     accentId: THEMES.editorial.accents[0].id,
-    title: DEFAULT_TITLE,
-    subtitle: defaultSubtitle(stats),
+    title: quick ? quickTitle(quick.handle, stats.uniqueFilms) : DEFAULT_TITLE,
+    subtitle: quick ? QUICK_SUBTITLE : defaultSubtitle(stats),
     // Everything the data can fill starts switched on.
     sections: sectionAvailability(stats),
     watermark: true,
-    persona: true,
+    // In Quick Mode the stamp is on when a persona was picked in the form.
+    persona: quick ? quick.persona !== null : true,
     year: 'all',
   }
 }
@@ -238,7 +252,9 @@ export function settingsWithDesign(stats: LetterboxdStats, design: PosterDesign 
   const format = FORMATS[design.format] ? design.format : base.format
   const themeId = THEMES[design.themeId] ? design.themeId : base.themeId
   const accentId = THEMES[themeId].accents.some((a) => a.id === design.accentId) ? design.accentId : THEMES[themeId].accents[0].id
-  return { ...base, format, themeId, accentId, watermark: design.watermark !== false, persona: design.persona !== false }
+  // A persona picked (or left out) in the Quick Mode form wins over the last poster's stamp switch.
+  const persona = stats.quick ? base.persona : design.persona !== false
+  return { ...base, format, themeId, accentId, watermark: design.watermark !== false, persona }
 }
 
 export type PosterAction =
@@ -367,14 +383,21 @@ export function filmLimit(format: PosterFormat, visible: SectionAvailability, la
 
 export type FilmListMode = LetterboxdStats['highlights']['mode']
 
+/** Whether the film list shows ratings (stars, dots) rather than dates. */
+export function showsRatings(mode: FilmListMode): boolean {
+  return mode === 'top-rated' || mode === 'favourites'
+}
+
 export function filmListTitle(mode: FilmListMode): string {
   if (mode === 'top-rated') return 'Top rated'
+  if (mode === 'favourites') return 'The picks'
   if (mode === 'recent') return 'Recently watched'
   return 'From the archive'
 }
 
 /** The label for the films toggle in the controls. */
 export function filmToggleLabel(mode: FilmListMode): string {
+  if (mode === 'favourites') return 'Your picks'
   return mode === 'top-rated' ? 'Top films' : 'Recent films'
 }
 
@@ -391,7 +414,12 @@ export type PosterStat =
 /** Up to three stats for the band under the title, most important first. */
 export function posterStats(stats: LetterboxdStats, showRating: boolean): PosterStat[] {
   const items: PosterStat[] = [
-    { kind: 'number', id: 'films', value: stats.uniqueFilms.toLocaleString('en-US'), label: stats.uniqueFilms === 1 ? 'Film watched' : 'Films watched' },
+    {
+      kind: 'number',
+      id: 'films',
+      value: stats.uniqueFilms.toLocaleString('en-US'),
+      label: stats.quick ? (stats.uniqueFilms === 1 ? 'Favourite' : 'Favourites') : stats.uniqueFilms === 1 ? 'Film watched' : 'Films watched',
+    },
   ]
   if (showRating && stats.rating) {
     items.push({
